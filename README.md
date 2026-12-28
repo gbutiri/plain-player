@@ -33,10 +33,10 @@ It installs for the current Windows user only, with no admin rights: the files g
 
 ## Linux
 
-For Ubuntu 24.04 or later, Linux Mint 22 and Debian 12 or later, on a 64-bit PC (amd64).
+For Ubuntu 24.04 or later, Linux Mint 22 and Debian 12 or later, on a 64-bit PC (amd64). Download [plain-player_1.4_amd64.deb](https://github.com/gbutiri/plain-player/raw/main/linux/plain-player_1.4_amd64.deb), then:
 
 ```
-sudo apt install ./plain-player_1.4_amd64.deb
+sudo apt install ~/Downloads/plain-player_1.4_amd64.deb
 ```
 
 Then right-click a video, choose Open With, pick Plain Player and make it the default. To remove it:
