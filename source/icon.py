@@ -52,16 +52,17 @@ def icon(n):
     img.paste(Image.new('RGBA', (S, S), (255, 255, 255, 255)), (0, 0), front)
     return img.resize((n, n), Image.LANCZOS)
 
-sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
-pics = [icon(n) for n in sizes]
-pics[-1].save(sys.argv[1], format='ICO', bitmap_format='bmp', sizes=[(n, n) for n in sizes], append_images=pics[:-1])
-if len(sys.argv) > 2:
-    sheet = Image.new('RGB', (1000, 420), (245, 245, 245)); d = ImageDraw.Draw(sheet)
-    d.rectangle([0, 300, 1000, 420], fill=(32, 32, 32))
-    sheet.paste(pics[-1], (20, 20), pics[-1]); x = 300
-    for i, q in enumerate(pics[:-1]):
-        sheet.paste(q, (x, 40), q); sheet.paste(q, (x, 330), q)
-        x += q.width + 16
-    for k, q in enumerate(pics[:4]):
-        z = q.resize((112, 112), Image.NEAREST); sheet.paste(z, (300 + k * 130, 180), z)
-    sheet.save(sys.argv[2])
+if __name__ == '__main__':
+    sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+    pics = [icon(n) for n in sizes]
+    pics[-1].save(sys.argv[1], format='ICO', bitmap_format='bmp', sizes=[(n, n) for n in sizes], append_images=pics[:-1])
+    if len(sys.argv) > 2:
+        sheet = Image.new('RGB', (1000, 420), (245, 245, 245)); d = ImageDraw.Draw(sheet)
+        d.rectangle([0, 300, 1000, 420], fill=(32, 32, 32))
+        sheet.paste(pics[-1], (20, 20), pics[-1]); x = 300
+        for i, q in enumerate(pics[:-1]):
+            sheet.paste(q, (x, 40), q); sheet.paste(q, (x, 330), q)
+            x += q.width + 16
+        for k, q in enumerate(pics[:4]):
+            z = q.resize((112, 112), Image.NEAREST); sheet.paste(z, (300 + k * 130, 180), z)
+        sheet.save(sys.argv[2])

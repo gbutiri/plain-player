@@ -40,6 +40,8 @@ source/build.sh <libmpv folder> <output folder>
 makensis -DENGINE=<libmpv folder> -DAPP=<output folder> -DD3D=<d3dcompiler_43.dll> "-DOUT=Plain Player Setup.exe" source/setup.nsi
 ```
 
+`source/msix.py` packs the same files for the Microsoft Store (Python with Pillow).
+
 `source/icon.py` draws the icon (Python with Pillow).
 
 Never wait for mpv on the window's thread. mpv needs that thread to remove its picture, and the player freezes. Use only the async calls.
