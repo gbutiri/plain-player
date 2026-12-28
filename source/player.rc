@@ -1,0 +1,42 @@
+#include <windows.h>
+#include "resource.h"
+ID_ICON ICON "plainplayer.ico"
+1 RT_MANIFEST "player.manifest"
+ID_MENU MENU
+BEGIN
+  POPUP "&File"
+  BEGIN
+    MENUITEM "&Open...\tCtrl+O", ID_OPEN
+    MENUITEM SEPARATOR
+    MENUITEM "&Load list...", ID_LOAD
+    MENUITEM "&Save list as...\tCtrl+S", ID_SAVE
+    MENUITEM SEPARATOR
+    MENUITEM "E&xit\tEsc", ID_EXIT
+  END
+  POPUP "&View"
+  BEGIN
+    MENUITEM "&List\tCtrl+L", ID_LIST
+  END
+  POPUP "&Help"
+  BEGIN
+    MENUITEM "&About Plain Player", ID_ABOUT
+  END
+END
+1 VERSIONINFO
+FILEVERSION 1,4,0,0
+PRODUCTVERSION 1,4,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "FileDescription", "Plain Player"
+      VALUE "ProductName", "Plain Player"
+      VALUE "FileVersion", "1.4"
+      VALUE "ProductVersion", "1.4"
+      VALUE "OriginalFilename", "PlainPlayer.exe"
+      VALUE "LegalCopyright", "Free software under the GPL"
+    END
+  END
+  BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x409, 1200 END
+END
