@@ -1,6 +1,6 @@
 # Plain Player
 
-A bare video and song player for Windows. Double-click a file and it plays. One menu, one optional list, one row of controls.
+A bare video and song player for Windows and Linux. Double-click a file and it plays. One menu, one optional list, one row of controls.
 
 It is a small window around the [mpv](https://mpv.io) engine.
 
@@ -27,13 +27,38 @@ It is a small window around the [mpv](https://mpv.io) engine.
 - Shuffle ticks each file it plays by itself and starts a new round when all are ticked. Files you pick yourself get no tick.
 - Opened without a file, the player goes back to the last track at the same time, paused.
 
-## What the setup changes
+## What the Windows setup changes
 
 It installs for the current Windows user only, with no admin rights: the files go in `%LOCALAPPDATA%\Programs\Plain Player`, with a Start menu shortcut and registry entries under `HKEY_CURRENT_USER`. The list is kept in `%APPDATA%\Plain Player`. To remove it: Settings > Apps > Plain Player > Uninstall.
 
-## Build
+## Linux
 
-`source/player.cpp` is the whole program. It needs mingw-w64, NSIS and the libmpv development package from [shinchiro's builds](https://sourceforge.net/projects/mpv-player-windows/files/libmpv/). Version 1.4 uses `mpv-dev-x86_64-20261108-git-55d3feb45c.7z`.
+For Ubuntu 24.04 or later, Linux Mint 22 and Debian 12 or later, on a 64-bit PC (amd64).
+
+```
+sudo apt install ./plain-player_1.4_amd64.deb
+```
+
+Then right-click a video, choose Open With, pick Plain Player and make it the default. To remove it:
+
+```
+sudo apt remove plain-player
+```
+
+The list is kept in `~/.local/share/plain-player`, the last place in `~/.config/plain-player`.
+
+## Build for Linux
+
+`source/linux/player.cpp` is the whole Linux program (Qt 6 and libmpv). On Ubuntu or Debian this builds it and packs the .deb:
+
+```
+sudo apt install g++ pkg-config qt6-base-dev libmpv-dev python3-pil
+bash source/linux/build.sh <output folder>
+```
+
+## Build for Windows
+
+`source/player.cpp` is the whole Windows program. It needs mingw-w64, NSIS and the libmpv development package from [shinchiro's builds](https://sourceforge.net/projects/mpv-player-windows/files/libmpv/). Version 1.4 uses `mpv-dev-x86_64-20261108-git-55d3feb45c.7z`.
 
 ```
 source/build.sh <libmpv folder> <output folder>
